@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raji's Kitchen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --spice: #c0392b;
+  --spice-dark: #96281b;
+  --turmeric: #e67e22;
+  --cream: #fdf6ec;
+  --dark: #1a0a00;
+  --warm-brown: #6b3a2a;
+  --gold: #d4a017;
+  --leaf: #2e7d32;
+  --card-bg: #fffaf4;
+  --border: #e8d5b7;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--dark); min-height:100vh; }
+
+/* ═══════════════════════════════════════
+   LOGIN SCREEN
+═══════════════════════════════════════ */
+#loginScreen {
+  display:none;
+  position:fixed; inset:0;
+  background:linear-gradient(135deg, var(--dark) 0%, #3d1a0e 100%);
+  z-index:999;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+#loginScreen.show { display:flex; }
+
+.login-box {
+  background:var(--card-bg);
+  border-radius:20px;
+  padding:40px 36px;
+  width:100%;
+  max-width:380px;
+  text-align:center;
+  box-shadow:0 24px 60px rgba(0,0,0,0.4);
+  animation:popIn 0.3s ease;
+}
+.login-logo { font-size:3rem; margin-bottom:8px; }
+.login-title {
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;
+  color:var(--warm-brown);
+  margin-bottom:4px;
+}
+.login-sub {
+  font-size:0.78rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#aaa;
+  margin-bottom:28px;
+}
+.login-field {
+  position:relative;
+  margin-bottom:14px;
+  text-align:left;
+}
+.login-field label {
+  display:block;
+  font-size:0.7rem;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--warm-brown);
+  margin-bottom:6px;
+}
+.login-field input {
+  width:100%;
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.95rem;
+  background:#fff;
+  color:var(--dark);
+  outline:none;
+  transition:border-color 0.2s;
+}
+.login-field input:focus { border-color:var(--spice); box-shadow:0 0 0 3px rgba(192,57,43,0.1); }
+.login-error {
+  background:#fde8e8;
+  color:var(--spice);
+  font-size:0.82rem;
+  padding:10px 14px;
+  border-radius:8px;
+  margin-bottom:14px;
+  display:none;
+}
+.login-error.show { display:block; }
+.btn-login {
+  width:100%;
+  background:var(--spice);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  padding:14px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.95rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.2s;
+  margin-top:6px;
+  letter-spacing:0.5px;
+}
+.btn-login:hover { background:var(--spice-dark); transform:translateY(-1px); }
+
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+header {
+  background:var(--dark);
+  position:relative;
+  overflow:hidden;
+}
+.header-pattern {
+  position:absolute; inset:0;
+  background-image:
+    repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(192,57,43,0.08) 10px,rgba(192,57,43,0.08) 11px),
+    repeating-linear-gradient(-45deg,transparent,transparent 10px,rgba(212,160,23,0.06) 10px,rgba(212,160,23,0.06) 11px);
+}
+.header-inner {
+  position:relative;
+  text-align:center;
+  padding:44px 20px 32px;
+}
+.logo-icon {
+  font-size:2.8rem;
+  display:block;
+  margin-bottom:6px;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.logo-name {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,7vw,3.8rem);
+  color:var(--gold);
+  letter-spacing:2px;
+}
+.logo-tagline {
+  font-size:0.75rem;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.4);
+  margin-top:8px;
+}
+.header-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--spice);
+  color:#fff;
+  font-size:0.7rem;
+  font-weight:500;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:5px 14px;
+  border-radius:20px;
+  margin-top:12px;
+}
+
+/* ═══════════════════════════════════════
+   DATE BAR
+═══════════════════════════════════════ */
+.date-bar {
+  background:var(--warm-brown);
+  color:#fff;
+  text-align:center;
+  padding:10px 20px;
+  font-size:0.82rem;
+  letter-spacing:1px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.date-bar span { opacity:0.65; }
+.admin-link-btn {
+  position:absolute;
+  right:16px;
+  background:rgba(255,255,255,0.15);
+  border:none;
+  color:#fff;
+  font-size:0.7rem;
+  letter-spacing:1px;
+  padding:5px 10px;
+  border-radius:6px;
+  cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:background 0.2s;
+}
+.admin-link-btn:hover { background:rgba(255,255,255,0.25); }
+.date-bar { position:relative; }
+
+/* ═══════════════════════════════════════
+   NAV TABS
+═══════════════════════════════════════ */
+.tab-bar {
+  display:flex;
+  background:#fff;
+  border-bottom:2px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,0.06);
+}
+.tab-btn {
+  flex:1;
+  padding:14px;
+  border:none;
+  background:transparent;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.82rem;
+  font-weight:500;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  color:#999;
+  transition:all 0.25s;
+  border-bottom:3px solid transparent;
+  margin-bottom:-2px;
+}
+.tab-btn.active { color:var(--spice); border-bottom-color:var(--spice); }
+#adminTab { display:none; }
+#adminTab.visible { display:block; }
+
+/* ═══════════════════════════════════════
+   PANELS
+═══════════════════════════════════════ */
+.panel { display:none; padding:28px 16px 80px; max-width:720px; margin:0 auto; }
+.panel.active { display:block; }
+
+/* ═══════════════════════════════════════
+   SECTION TITLE
+═══════════════════════════════════════ */
+.section-title {
+  font-size:0.7rem;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--spice);
+  margin-bottom:14px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--border);
+}
+
+/* ═══════════════════════════════════════
+   ADMIN PANEL
+═══════════════════════════════════════ */
+.admin-topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:24px;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.admin-topbar h2 {
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;
+  color:var(--warm-brown);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.btn-logout {
+  background:transparent;
+  border:1.5px solid var(--border);
+  color:#888;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.78rem;
+  padding:7px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:all 0.2s;
+  font-weight:500;
+}
+.btn-logout:hover { background:#fde8e8; border-color:var(--spice); color:var(--spice); }
+
+/* Clear menu button */
+.btn-clear-menu {
+  background:transparent;
+  border:1.5px solid #f4b8b8;
+  color:#c0392b;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.78rem;
+  padding:7px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:all 0.2s;
+  font-weight:500;
+}
+.btn-clear-menu:hover { background:#fde8e8; }
+
+/* add-form */
+.add-form {
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px;
+  margin-bottom:28px;
+  box-shadow:var(--shadow);
+}
+.form-row { display:grid; gap:12px; margin-bottom:12px; }
+.form-row.col2 { grid-template-columns:1fr 1fr; }
+.form-row.col3 { grid-template-columns:2fr 1fr 1fr; }
+.form-row.col1 { grid-template-columns:1fr; }
+.form-group { display:flex; flex-direction:column; gap:5px; }
+.form-group label {
+  font-size:0.68rem;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--warm-brown);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  border:1.5px solid var(--border);
+  border-radius:8px;
+  padding:10px 12px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.9rem;
+  background:#fff;
+  color:var(--dark);
+  transition:border-color 0.2s;
+  outline:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color:var(--spice);
+  box-shadow:0 0 0 3px rgba(192,57,43,0.08);
+}
+.form-group textarea { resize:vertical; min-height:68px; }
+.btn-add {
+  width:100%;
+  background:var(--spice);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  padding:13px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.92rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:all 0.2s;
+  margin-top:4px;
+  letter-spacing:0.5px;
+}
+.btn-add:hover { background:var(--spice-dark); transform:translateY(-1px); }
+
+/* manage list */
+.manage-list { display:flex; flex-direction:column; gap:10px; }
+.manage-card {
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  animation:slideIn 0.3s ease;
+  box-shadow:var(--shadow);
+}
+@keyframes slideIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+.manage-emoji { font-size:1.8rem; flex-shrink:0; }
+.manage-info { flex:1; min-width:0; }
+.manage-name { font-weight:600; font-size:0.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.manage-meta { font-size:0.75rem; color:#999; margin-top:2px; }
+.manage-price { font-weight:700; color:var(--spice); font-size:0.95rem; flex-shrink:0; }
+.manage-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.btn-icon {
+  background:none;
+  border:1.5px solid var(--border);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer;
+  font-size:0.85rem;
+  transition:all 0.2s;
+}
+.btn-icon:hover { background:var(--cream); }
+.btn-icon.del:hover { background:#fde8e8; border-color:var(--spice); }
+
+/* toggle */
+.toggle { position:relative; width:40px; height:22px; flex-shrink:0; }
+.toggle input { opacity:0; width:0; height:0; }
+.toggle-slider {
+  position:absolute; inset:0;
+  background:#ddd;
+  border-radius:22px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.toggle-slider::before {
+  content:'';
+  position:absolute;
+  width:16px; height:16px;
+  left:3px; top:3px;
+  background:#fff;
+  border-radius:50%;
+  transition:0.3s;
+  box-shadow:0 1px 4px rgba(0,0,0,0.2);
+}
+input:checked + .toggle-slider { background:var(--leaf); }
+input:checked + .toggle-slider::before { transform:translateX(18px); }
+
+/* avail badge */
+.avail-badge {
+  font-size:0.62rem;
+  font-weight:700;
+  letter-spacing:1px;
+  padding:2px 8px;
+  border-radius:10px;
+  text-transform:uppercase;
+}
+.avail-badge.on { background:#e8f5e9; color:var(--leaf); }
+.avail-badge.off { background:#fde8e8; color:var(--spice); }
+
+/* ═══════════════════════════════════════
+   CUSTOMER MENU
+═══════════════════════════════════════ */
+.menu-hero { text-align:center; margin-bottom:24px; padding:16px 0 8px; }
+.menu-hero h2 { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--warm-brown); }
+.menu-hero p { font-size:0.82rem; color:#aaa; margin-top:5px; }
+
+.cat-scroll {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:8px;
+  margin-bottom:22px;
+  scrollbar-width:none;
+}
+.cat-scroll::-webkit-scrollbar { display:none; }
+.cat-btn {
+  flex-shrink:0;
+  padding:7px 16px;
+  border-radius:20px;
+  border:1.5px solid var(--border);
+  background:#fff;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.8rem;
+  font-weight:500;
+  cursor:pointer;
+  transition:all 0.2s;
+  color:var(--dark);
+  white-space:nowrap;
+}
+.cat-btn.active, .cat-btn:hover { background:var(--spice); color:#fff; border-color:var(--spice); }
+
+.menu-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:16px;
+}
+.menu-card {
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  transition:all 0.25s;
+  box-shadow:var(--shadow);
+  animation:slideIn 0.3s ease;
+}
+.menu-card:hover { transform:translateY(-3px); box-shadow:0 10px 32px rgba(0,0,0,0.11); }
+.menu-card.unavailable { opacity:0.5; pointer-events:none; }
+
+.card-top {
+  background:linear-gradient(135deg, var(--warm-brown), var(--spice));
+  padding:30px 20px;
+  text-align:center;
+  font-size:2.8rem;
+  position:relative;
+}
+.spice-badge {
+  position:absolute;
+  top:10px; right:10px;
+  background:rgba(255,255,255,0.18);
+  color:#fff;
+  font-size:0.58rem;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:3px 8px;
+  border-radius:10px;
+  font-family:'DM Sans',sans-serif;
+  font-weight:600;
+}
+.unavail-overlay {
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:0.72rem;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.card-body { padding:16px; }
+.card-cat {
+  font-size:0.62rem;
+  font-weight:700;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--spice);
+  margin-bottom:4px;
+}
+.card-name {
+  font-family:'Playfair Display',serif;
+  font-size:1.12rem;
+  font-weight:700;
+  line-height:1.3;
+}
+.card-desc { font-size:0.78rem; color:#888; margin-top:5px; line-height:1.5; }
+.card-footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid var(--border);
+}
+.price-tag { font-size:1.2rem; font-weight:700; }
+.price-tag small { font-size:0.72rem; font-weight:400; color:#999; }
+.btn-order {
+  background:var(--leaf);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  padding:9px 16px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.8rem;
+  font-weight:600;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  transition:all 0.2s;
+}
+.btn-order:hover { background:#1b5e20; transform:scale(1.03); }
+
+.empty-state {
+  text-align:center;
+  padding:60px 20px;
+  color:#ccc;
+  grid-column:1/-1;
+}
+.empty-state .ei { font-size:3.5rem; margin-bottom:12px; }
+.empty-state p { font-size:0.9rem; line-height:1.6; }
+
+/* live dot */
+.live-dot {
+  display:inline-block;
+  width:8px; height:8px;
+  background:#4CAF50;
+  border-radius:50%;
+  margin-right:4px;
+  animation:livePulse 1.5s infinite;
+}
+@keyframes livePulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+/* ═══════════════════════════════════════
+   WHATSAPP FLOAT
+═══════════════════════════════════════ */
+.wa-float {
+  position:fixed;
+  bottom:24px; right:20px;
+  background:#25D366;
+  color:#fff;
+  border:none;
+  border-radius:50px;
+  padding:14px 20px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.85rem;
+  font-weight:600;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 4px 20px rgba(37,211,102,0.45);
+  transition:all 0.25s;
+  z-index:200;
+  text-decoration:none;
+}
+.wa-float:hover { transform:translateY(-3px) scale(1.04); box-shadow:0 8px 30px rgba(37,211,102,0.55); }
+.wa-pulse {
+  width:9px; height:9px;
+  background:#fff;
+  border-radius:50%;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:0.5} }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer {
+  background:var(--dark);
+  color:rgba(255,255,255,0.45);
+  text-align:center;
+  padding:20px;
+  font-size:0.75rem;
+  letter-spacing:1px;
+}
+footer strong { color:var(--gold); }
+
+/* ═══════════════════════════════════════
+   MODAL
+═══════════════════════════════════════ */
+.modal-overlay {
+  display:none;
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.55);
+  z-index:500;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  background:var(--card-bg);
+  border-radius:16px;
+  padding:28px;
+  max-width:360px;
+  width:100%;
+  animation:popIn 0.25s ease;
+}
+@keyframes popIn { from{opacity:0;transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
+.modal h3 { font-family:'Playfair Display',serif; font-size:1.3rem; margin-bottom:10px; color:var(--warm-brown); }
+.modal p { font-size:0.86rem; color:#777; margin-bottom:22px; line-height:1.6; }
+.modal-btns { display:flex; gap:10px; }
+.modal-btns button {
+  flex:1; padding:11px;
+  border-radius:10px; border:none;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.88rem; font-weight:600;
+  cursor:pointer; transition:all 0.2s;
+}
+.btn-confirm { background:var(--spice); color:#fff; }
+.btn-confirm:hover { background:var(--spice-dark); }
+.btn-cancel { background:var(--cream); color:var(--dark); border:1.5px solid var(--border) !important; }
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+.toast {
+  position:fixed;
+  bottom:84px;
+  left:50%;
+  transform:translateX(-50%) translateY(30px);
+  background:var(--dark);
+  color:#fff;
+  padding:11px 22px;
+  border-radius:30px;
+  font-size:0.84rem;
+  font-weight:500;
+  opacity:0;
+  pointer-events:none;
+  transition:all 0.3s;
+  z-index:600;
+  white-space:nowrap;
+  box-shadow:0 4px 16px rgba(0,0,0,0.3);
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ═══════════════════════════════════════
+   LOADING SPINNER
+═══════════════════════════════════════ */
+.spinner {
+  display:inline-block;
+  width:18px; height:18px;
+  border:2px solid rgba(255,255,255,0.4);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:spin 0.6s linear infinite;
+  vertical-align:middle;
+  margin-right:6px;
+}
+@keyframes spin { to{transform:rotate(360deg)} }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:500px) {
+  .form-row.col3 { grid-template-columns:1fr 1fr; }
+  .form-row.col3 .form-group:first-child { grid-column:1/-1; }
+  .menu-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     ADMIN LOGIN SCREEN
+══════════════════════════════════ -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">👩‍🍳</div>
+    <div class="login-title">Admin Login</div>
+    <div class="login-sub">Raji's Kitchen</div>
+    <div class="login-error" id="loginError">Incorrect username or password.</div>
+    <div class="login-field">
+      <label>Username</label>
+      <input type="text" id="loginUser" placeholder="Enter username" autocomplete="off">
+    </div>
+    <div class="login-field">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="btn-login" id="loginBtn" onclick="doLogin()">Login to Admin</button>
+    <p style="margin-top:18px;font-size:0.72rem;color:#bbb;">Default: admin / raji2024</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     HEADER
+══════════════════════════════════ -->
+<header>
+  <div class="header-pattern"></div>
+  <div class="header-inner">
+    <span class="logo-icon">🍛</span>
+    <div class="logo-name">Raji's Kitchen</div>
+    <div class="logo-tagline">Home-cooked with love &nbsp;·&nbsp; Oman</div>
+    <div class="header-badge"><span class="live-dot"></span> Open Today</div>
+  </div>
+</header>
+
+<div class="date-bar">
+  🗓️ <strong id="todayDate"></strong>
+  <span>— Fresh Daily Menu</span>
+  <button class="admin-link-btn" onclick="showLogin()" id="adminLoginBtn">⚙️ Admin</button>
+</div>
+
+<!-- ══════════════════════════════════
+     TAB BAR
+══════════════════════════════════ -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('menu',0)">🍽️ Today's Menu</button>
+  <button class="tab-btn" id="adminTab" onclick="switchTab('admin',1)">⚙️ Manage Menu</button>
+</div>
+
+<!-- ══════════════════════════════════
+     CUSTOMER MENU PANEL
+══════════════════════════════════ -->
+<div id="panel-menu" class="panel active">
+  <div class="menu-hero">
+    <h2>Today's Specials</h2>
+    <p id="menuSubtitle">Freshly prepared meals — updated daily</p>
+  </div>
+  <div class="cat-scroll" id="catFilter">
+    <button class="cat-btn active" onclick="filterCat('All',this)">🍽 All</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <div class="empty-state">
+      <div class="ei">🍲</div>
+      <p>Menu is being prepared…<br>Check back soon!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     ADMIN PANEL
+══════════════════════════════════ -->
+<div id="panel-admin" class="panel">
+  <div class="admin-topbar">
+    <h2>👩‍🍳 Kitchen Admin</h2>
+    <div style="display:flex;gap:8px">
+      <button class="btn-clear-menu" onclick="promptClearAll()">🗑 Clear All</button>
+      <button class="btn-logout" onclick="doLogout()">⏻ Logout</button>
+    </div>
+  </div>
+
+  <!-- ADD FORM -->
+  <div class="section-title">➕ Add New Menu Item</div>
+  <div class="add-form">
+    <div class="form-row col3">
+      <div class="form-group">
+        <label>Dish Name *</label>
+        <input type="text" id="f-name" placeholder="e.g. Chicken Biryani">
+      </div>
+      <div class="form-group">
+        <label>Price (OMR) *</label>
+        <input type="number" id="f-price" placeholder="1.500" step="0.001" min="0">
+      </div>
+      <div class="form-group">
+        <label>Category *</label>
+        <select id="f-cat">
+          <option value="">Choose…</option>
+          <option>Rice & Biryani</option>
+          <option>Curries</option>
+          <option>Bread & Roti</option>
+          <option>Soups</option>
+          <option>Snacks</option>
+          <option>Desserts</option>
+          <option>Drinks</option>
+          <option>Combo Meals</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row col2">
+      <div class="form-group">
+        <label>Emoji Icon</label>
+        <input type="text" id="f-emoji" placeholder="🍛" maxlength="4">
+      </div>
+      <div class="form-group">
+        <label>Spice Level</label>
+        <select id="f-spice">
+          <option value="">None</option>
+          <option value="🌶 Mild">🌶 Mild</option>
+          <option value="🌶🌶 Medium">🌶🌶 Medium</option>
+          <option value="🌶🌶🌶 Hot">🌶🌶🌶 Hot</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row col1">
+      <div class="form-group">
+        <label>Description (optional)</label>
+        <textarea id="f-desc" placeholder="Brief description of the dish…"></textarea>
+      </div>
+    </div>
+    <button class="btn-add" id="addBtn" onclick="addItem()">＋ Add to Today's Menu</button>
+  </div>
+
+  <!-- MANAGE LIST -->
+  <div class="section-title">📋 Today's Menu &nbsp;<span id="itemCountBadge" style="background:var(--spice);color:#fff;border-radius:12px;padding:1px 9px;font-size:0.7rem;">0</span></div>
+  <div class="manage-list" id="manageList">
+    <div style="text-align:center;color:#ccc;padding:36px;font-size:0.88rem;">No items yet — add your first dish!</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Raji's Kitchen</strong> &nbsp;·&nbsp; Order via WhatsApp &nbsp;·&nbsp; +968 94969485
+</footer>
+
+<!-- WA FLOAT -->
+<a id="waFloat" class="wa-float" href="https://wa.me/96894969485?text=Hi%20Raji's%20Kitchen!%20%F0%9F%91%8B%20I'd%20like%20to%20place%20an%20order.%20Please%20share%20today's%20menu%20%F0%9F%8D%BD%EF%B8%8F" target="_blank">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  Order on WhatsApp
+  <div class="wa-pulse"></div>
+</a>
+
+<!-- DELETE MODAL -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal">
+    <h3>Remove Item?</h3>
+    <p>This will remove the item from today's menu immediately. Customers will no longer see it.</p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal('deleteModal')">Cancel</button>
+      <button class="btn-confirm" onclick="confirmDelete()">Remove</button>
+    </div>
+  </div>
+</div>
+
+<!-- CLEAR ALL MODAL -->
+<div class="modal-overlay" id="clearModal">
+  <div class="modal">
+    <h3>Clear Entire Menu?</h3>
+    <p>This will remove <strong>all items</strong> from today's menu. This action cannot be undone.</p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal('clearModal')">Cancel</button>
+      <button class="btn-confirm" onclick="confirmClearAll()">Clear All</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  STORAGE — uses window.storage (persistent across sessions)
+//  Falls back to localStorage if window.storage unavailable
+// ════════════════════════════════════════════════════════
+const STORAGE_KEY = 'rajis_menu_items';
+const SESSION_KEY = 'rajis_admin_session';
+const ADMIN_USER  = 'admin';
+const ADMIN_PASS  = 'raji2024';
+
+let menuItems     = [];
+let isAdmin       = false;
+let deleteTarget  = null;
+let activeCat     = 'All';
+
+// ── Detect storage API ──
+const hasSharedStorage = typeof window.storage !== 'undefined';
+
+async function storageGet(key) {
+  if (hasSharedStorage) {
+    try {
+      const r = await window.storage.get(key, true); // shared=true so all users see same menu
+      return r ? JSON.parse(r.value) : null;
+    } catch { return null; }
+  } else {
+    const v = localStorage.getItem(key);
+    return v ? JSON.parse(v) : null;
+  }
+}
+
+async function storageSet(key, val) {
+  if (hasSharedStorage) {
+    try { await window.storage.set(key, JSON.stringify(val), true); } catch {}
+  } else {
+    localStorage.setItem(key, JSON.stringify(val));
+  }
+}
+
+// ── Init ──
+async function init() {
+  document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-OM', {
+    weekday:'long', year:'numeric', month:'long', day:'numeric'
+  });
+
+  // Restore admin session (local only)
+  const sess = sessionStorage.getItem(SESSION_KEY);
+  if (sess === '1') activateAdmin();
+
+  // Load menu
+  const saved = await storageGet(STORAGE_KEY);
+  menuItems = Array.isArray(saved) ? saved : [];
+  renderAll();
+
+  // Poll for updates every 15s (so customers see live changes)
+  setInterval(async () => {
+    const fresh = await storageGet(STORAGE_KEY);
+    if (fresh && JSON.stringify(fresh) !== JSON.stringify(menuItems)) {
+      menuItems = fresh;
+      renderAll();
+    }
+  }, 15000);
+}
+
+// ════════════════════════════════════════════════════════
+//  AUTH
+// ════════════════════════════════════════════════════════
+function showLogin() {
+  document.getElementById('loginScreen').classList.add('show');
+  setTimeout(() => document.getElementById('loginUser').focus(), 100);
+}
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginError');
+  const btn = document.getElementById('loginBtn');
+
+  if (u === ADMIN_USER && p === ADMIN_PASS) {
+    err.classList.remove('show');
+    btn.innerHTML = '<span class="spinner"></span>Logging in…';
+    setTimeout(() => {
+      document.getElementById('loginScreen').classList.remove('show');
+      document.getElementById('loginUser').value = '';
+      document.getElementById('loginPass').value = '';
+      btn.innerHTML = 'Login to Admin';
+      sessionStorage.setItem(SESSION_KEY, '1');
+      activateAdmin();
+      switchTab('admin', 1);
+      showToast('✅ Welcome back, Admin!');
+    }, 700);
+  } else {
+    err.classList.add('show');
+    document.getElementById('loginPass').value = '';
+  }
+}
+
+function activateAdmin() {
+  isAdmin = true;
+  document.getElementById('adminTab').classList.add('visible');
+  document.getElementById('adminLoginBtn').style.display = 'none';
+}
+
+function doLogout() {
+  isAdmin = false;
+  sessionStorage.removeItem(SESSION_KEY);
+  document.getElementById('adminTab').classList.remove('visible');
+  document.getElementById('adminLoginBtn').style.display = '';
+  switchTab('menu', 0);
+  showToast('👋 Logged out successfully');
+}
+
+// ════════════════════════════════════════════════════════
+//  TABS
+// ════════════════════════════════════════════════════════
+function switchTab(tab, idx) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  document.getElementById('waFloat').style.display = tab === 'menu' ? 'flex' : 'none';
+}
+
+// ════════════════════════════════════════════════════════
+//  ADD ITEM
+// ════════════════════════════════════════════════════════
+async function addItem() {
+  const name  = v('f-name');
+  const price = parseFloat(v('f-price'));
+  const cat   = v('f-cat');
+  const emoji = v('f-emoji') || '🍽️';
+  const spice = v('f-spice');
+  const desc  = v('f-desc');
+
+  if (!name)           return showToast('⚠️ Dish name is required');
+  if (!price || price <= 0) return showToast('⚠️ Enter a valid price');
+  if (!cat)            return showToast('⚠️ Please select a category');
+
+  const btn = document.getElementById('addBtn');
+  btn.innerHTML = '<span class="spinner"></span>Adding…';
+  btn.disabled = true;
+
+  const item = { id: Date.now(), name, price, cat, emoji, spice, desc, available: true };
+  menuItems.push(item);
+  await storageSet(STORAGE_KEY, menuItems);
+  renderAll();
+  clearForm();
+
+  btn.innerHTML = '＋ Add to Today\'s Menu';
+  btn.disabled = false;
+  showToast('✅ ' + name + ' added to menu!');
+}
+
+function v(id) { return document.getElementById(id).value.trim(); }
+
+function clearForm() {
+  ['f-name','f-price','f-emoji','f-desc'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('f-cat').value='';
+  document.getElementById('f-spice').value='';
+}
+
+// ════════════════════════════════════════════════════════
+//  TOGGLE AVAILABILITY
+// ════════════════════════════════════════════════════════
+async function toggleAvailability(id) {
+  const item = menuItems.find(i => i.id === id);
+  if (!item) return;
+  item.available = !item.available;
+  await storageSet(STORAGE_KEY, menuItems);
+  renderAll();
+  showToast(item.available ? '✅ '+item.name+' marked available' : '⏸ '+item.name+' marked unavailable');
+}
+
+// ════════════════════════════════════════════════════════
+//  DELETE ITEM
+// ════════════════════════════════════════════════════════
+function deleteItem(id) {
+  deleteTarget = id;
+  document.getElementById('deleteModal').classList.add('open');
+}
+
+async function confirmDelete() {
+  if (deleteTarget !== null) {
+    const item = menuItems.find(i => i.id === deleteTarget);
+    menuItems = menuItems.filter(i => i.id !== deleteTarget);
+    await storageSet(STORAGE_KEY, menuItems);
+    renderAll();
+    showToast('🗑️ ' + (item?.name||'Item') + ' removed');
+  }
+  closeModal('deleteModal');
+  deleteTarget = null;
+}
+
+// ════════════════════════════════════════════════════════
+//  CLEAR ALL
+// ════════════════════════════════════════════════════════
+function promptClearAll() {
+  document.getElementById('clearModal').classList.add('open');
+}
+
+async function confirmClearAll() {
+  menuItems = [];
+  await storageSet(STORAGE_KEY, menuItems);
+  renderAll();
+  closeModal('clearModal');
+  showToast('🗑️ Menu cleared');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// ════════════════════════════════════════════════════════
+//  CATEGORY FILTER
+// ════════════════════════════════════════════════════════
+function filterCat(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenuGrid();
+}
+
+// ════════════════════════════════════════════════════════
+//  ORDER VIA WHATSAPP
+// ════════════════════════════════════════════════════════
+function orderItem(name, price) {
+  const msg = `Hi Raji's Kitchen! 👋\n\nI'd like to order:\n🍽️ *${name}* — OMR ${price.toFixed(3)}\n\nKindly confirm availability. Thank you! 😊`;
+  window.open('https://wa.me/96894969485?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// ════════════════════════════════════════════════════════
+//  RENDER
+// ════════════════════════════════════════════════════════
+function renderAll() {
+  renderCatFilter();
+  renderMenuGrid();
+  renderManageList();
+  document.getElementById('itemCountBadge').textContent = menuItems.length;
+  const avail = menuItems.filter(i=>i.available).length;
+  document.getElementById('menuSubtitle').textContent =
+    menuItems.length ? `${avail} dish${avail!==1?'es':''} available today` : 'Freshly prepared meals — updated daily';
+}
+
+function renderCatFilter() {
+  const cats = ['All', ...new Set(menuItems.map(i=>i.cat).filter(Boolean))];
+  if (!cats.includes(activeCat)) activeCat = 'All';
+  document.getElementById('catFilter').innerHTML = cats.map(c =>
+    `<button class="cat-btn${c===activeCat?' active':''}" onclick="filterCat('${esc(c)}',this)">${c==='All'?'🍽 ':''}${esc(c)}</button>`
+  ).join('');
+}
+
+function renderMenuGrid() {
+  const grid = document.getElementById('menuGrid');
+  const items = activeCat === 'All' ? menuItems : menuItems.filter(i=>i.cat===activeCat);
+  if (!items.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="ei">🍲</div><p>${menuItems.length?'No items in this category.':'Menu is being prepared…<br>Check back soon!'}</p></div>`;
+    return;
+  }
+  grid.innerHTML = items.map(item => `
+    <div class="menu-card${item.available?'':' unavailable'}">
+      <div class="card-top">
+        ${item.emoji||'🍽️'}
+        ${item.spice?`<span class="spice-badge">${item.spice}</span>`:''}
+        ${!item.available?`<div class="unavail-overlay">Sold Out</div>`:''}
+      </div>
+      <div class="card-body">
+        <div class="card-cat">${esc(item.cat)}</div>
+        <div class="card-name">${esc(item.name)}</div>
+        ${item.desc?`<div class="card-desc">${esc(item.desc)}</div>`:''}
+        <div class="card-footer">
+          <div class="price-tag">OMR ${item.price.toFixed(3)}<small></small></div>
+          ${item.available
+            ? `<button class="btn-order" onclick="orderItem('${esc(item.name)}',${item.price})">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Order
+              </button>`
+            : `<span style="font-size:0.75rem;color:var(--spice);font-weight:700;">Sold Out</span>`
+          }
+        </div>
+      </div>
+    </div>`
+  ).join('');
+}
+
+function renderManageList() {
+  const list = document.getElementById('manageList');
+  if (!menuItems.length) {
+    list.innerHTML = `<div style="text-align:center;color:#ccc;padding:36px;font-size:0.88rem;">No items yet — add your first dish above!</div>`;
+    return;
+  }
+  list.innerHTML = menuItems.map(item => `
+    <div class="manage-card">
+      <span class="manage-emoji">${item.emoji||'🍽️'}</span>
+      <div class="manage-info">
+        <div class="manage-name">${esc(item.name)}</div>
+        <div class="manage-meta">${esc(item.cat)}${item.spice?' · '+item.spice:''}</div>
+      </div>
+      <div class="manage-price">OMR ${item.price.toFixed(3)}</div>
+      <div class="manage-actions">
+        <span class="avail-badge ${item.available?'on':'off'}">${item.available?'On':'Off'}</span>
+        <label class="toggle" title="Toggle availability">
+          <input type="checkbox" ${item.available?'checked':''} onchange="toggleAvailability(${item.id})">
+          <span class="toggle-slider"></span>
+        </label>
+        <button class="btn-icon del" onclick="deleteItem(${item.id})" title="Delete">🗑</button>
+      </div>
+    </div>`
+  ).join('');
+}
+
+// ════════════════════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════════════════════
+function esc(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// Close modals on overlay click
+['deleteModal','clearModal','loginScreen'].forEach(id => {
+  document.getElementById(id).addEventListener('click', function(e) {
+    if (e.target === this) {
+      if (id === 'loginScreen') this.classList.remove('show');
+      else closeModal(id);
+    }
+  });
+});
+
+// ── Start ──
+init();
+</script>
+</body>
+</html>
